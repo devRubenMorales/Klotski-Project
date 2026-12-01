@@ -45,9 +45,9 @@ export function getLevelProgress(levelId) {
 /**
  * Selecciona automáticamente el nivel inicial al abrir o recargar el juego:
  * 1. Lee el progreso guardado en localStorage ('klotski_progress_v1').
- * 2. Recorre el array ordenado `levels` (del Reto 1 al Reto 15) con `.find()` y devuelve
+ * 2. Recorre el array ordenado `levels` (del Reto 1 al Reto 16) con `.find()` y devuelve
  *    el primer nivel cuyo estado NO sea `completed: true`.
- * 3. Fallback (100% completado): si ya completó los 15 niveles, devuelve el primer nivel
+ * 3. Fallback (100% completado): si ya completó los 16 niveles, devuelve el primer nivel
  *    donde `bestMoves > optimalMoves` (para mejorar marca) o, en su defecto, `levels[0]`.
  *
  * @param {Array<Object>} [levels=LEVELS]

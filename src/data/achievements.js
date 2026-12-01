@@ -55,7 +55,7 @@ export const MEDAL_META = {
 };
 
 /**
- * Catálogo de los 15 logros individuales por nivel
+ * Catálogo de los 16 logros individuales por nivel
  */
 export const LEVEL_ACHIEVEMENTS = LEVELS.map((lvl) => ({
   id: `ach-${lvl.id}`,
@@ -96,7 +96,7 @@ export const GLOBAL_ACHIEVEMENTS = [
   {
     id: 'grand_master',
     title: 'Gran Maestro Klotski',
-    description: 'Completar los 15 niveles del juego sin IA.',
+    description: `Completar los ${LEVELS.length} niveles del juego sin IA.`,
     icon: '👑',
   },
 ];

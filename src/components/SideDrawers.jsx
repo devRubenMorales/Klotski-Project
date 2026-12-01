@@ -8,7 +8,7 @@ import ChallengeCard from './ChallengeCard.jsx';
  *   con desenfoque de fondo y cierre automático al seleccionar nivel o tocar fuera.
  *
  * @param {Object} props
- * @param {Array<Object>} props.levels - Catálogo completo de 15 niveles
+ * @param {Array<Object>} props.levels - Catálogo completo de 16 niveles
  * @param {Object} props.currentLevel - Nivel seleccionado actualmente
  * @param {Record<string, any>} [props.progress] - Progreso guardado por levelId
  * @param {Function} props.onSelectLevel - Callback al seleccionar una tarjeta
@@ -33,13 +33,13 @@ export default function SideDrawers({
   onToggleRightExt,
   onCloseAll,
 }) {
-  // Distribución fija de los 15 niveles ordenados por dificultad en los 4 compartimentos telescópicos:
+  // Distribución fija de los 16 niveles ordenados por dificultad en los 4 compartimentos telescópicos:
   // Izquierda (Retos 1 al 8): Niveles Iniciales / Intermedios
-  // Derecha (Retos 9 al 15): Niveles Avanzados / Maestros
+  // Derecha (Retos 9 al 16): Niveles Avanzados / Maestros
   const drawerL1 = levels.slice(0, 4);   // Retos 1 al 4 (Iniciales)
   const drawerL2 = levels.slice(4, 8);   // Retos 5 al 8 (Intermedios - Sub-gaveta)
   const drawerR1 = levels.slice(8, 12);  // Retos 9 al 12 (Avanzados)
-  const drawerR2 = levels.slice(12, 15); // Retos 13 al 15 (Maestros - Sub-gaveta)
+  const drawerR2 = levels.slice(12, 16); // Retos 13 al 16 (Maestros - Sub-gaveta)
 
   return (
     <>

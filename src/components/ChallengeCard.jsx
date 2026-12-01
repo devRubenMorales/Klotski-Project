@@ -176,14 +176,35 @@ export default function ChallengeCard({
 }
 
 /**
+ * Normaliza la dificultad (número 0.5..4, string 'bar' u objeto { type, count, pattern })
+ * a un arreglo de segmentos visuales.
+ */
+function getDifficultyPattern(difficulty) {
+  if (difficulty === 0.5) return ['half-dot'];
+  if (difficulty === 'bar') return ['full-bar'];
+  if (typeof difficulty === 'number') {
+    return Array.from(
+      { length: Math.max(1, Math.round(difficulty)) },
+      () => 'dot'
+    );
+  }
+  if (Array.isArray(difficulty?.pattern) && difficulty.pattern.length > 0) {
+    return difficulty.pattern;
+  }
+  if (difficulty?.type === 'bar') return ['full-bar'];
+  if (Number(difficulty?.count) === 0.5) return ['half-dot'];
+  return Array.from(
+    { length: Math.max(1, Math.round(Number(difficulty?.count) || 1)) },
+    () => 'dot'
+  );
+}
+
+/**
  * Renderiza el patrón de dificultad exacto de la tarjeta física
  */
 function renderDifficulty(difficulty, isVertical) {
-  const pattern =
-    difficulty?.pattern ||
-    (difficulty?.type === 'bar'
-      ? ['full-bar']
-      : Array.from({ length: difficulty?.count || 1 }, () => 'dot'));
+  const pattern = getDifficultyPattern(difficulty);
+  const isStandaloneHalfDot = pattern.length === 1 && pattern[0] === 'half-dot';
 
   return pattern.map((seg, i) => {
     if (isVertical) {
@@ -210,6 +231,19 @@ function renderDifficulty(difficulty, isVertical) {
             />
           );
         case 'half-dot':
+          if (isStandaloneHalfDot) {
+            return (
+              <svg
+                key={i}
+                viewBox="0 0 8 8"
+                className="w-1.5 h-1.5 shrink-0 overflow-visible"
+                style={{ filter: 'drop-shadow(0 0 1.5px rgba(255,255,255,0.65))' }}
+                aria-hidden="true"
+              >
+                <path d="M 4 0 A 4 4 0 0 0 4 8 Z" fill="#ffffff" />
+              </svg>
+            );
+          }
           return (
             <span
               key={i}
@@ -250,10 +284,15 @@ function renderDifficulty(difficulty, isVertical) {
           );
         case 'half-dot':
           return (
-            <span
+            <svg
               key={i}
-              className="w-1 h-1.5 rounded-l-full bg-white shadow-[0_0_3px_rgba(255,255,255,0.85)]"
-            />
+              viewBox="0 0 8 8"
+              className="w-1.5 h-1.5 shrink-0 overflow-visible"
+              style={{ filter: 'drop-shadow(0 0 1.5px rgba(255,255,255,0.65))' }}
+              aria-hidden="true"
+            >
+              <path d="M 4 0 A 4 4 0 0 0 4 8 Z" fill="#ffffff" />
+            </svg>
           );
         case 'dot':
         default:

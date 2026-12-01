@@ -4,7 +4,7 @@ import { LEVELS } from '../data/levels.js';
 /**
  * Componente AchievementsModal: Sala de Trofeos y Récords.
  * Muestra el progreso global, medallas de eficiencia (Bronce, Plata, Oro),
- * los 4 logros globales y la grilla de los 15 niveles con botón directo "Mejorar marca ↻".
+ * los 4 logros globales y la grilla de los 16 niveles con botón directo "Mejorar marca ↻".
  *
  * @param {Object} props
  * @param {boolean} props.isOpen - Si el modal está visible
@@ -202,10 +202,10 @@ export default function AchievementsModal({
             </div>
           </div>
 
-          {/* Sección 2: Grilla de Logros y Medallas por Nivel (Retos 1 al 15) */}
+          {/* Sección 2: Grilla de Logros y Medallas por Nivel (Retos 1 al 16) */}
           <div>
             <h3 className="text-xs font-mono font-bold tracking-wider uppercase text-zinc-400 mb-2.5 flex items-center justify-between">
-              <span>🎯 Dominio por Nivel (Retos 1 al 15)</span>
+              <span>🎯 Dominio por Nivel (Retos 1 al {totalLevels})</span>
               <span className="text-[10px] font-normal text-zinc-500">
                 🥇 Exacto al BFS · 🥈 &lt;1.25x · 🥉 Completado sin IA
               </span>

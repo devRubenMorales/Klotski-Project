@@ -1,15 +1,15 @@
 /**
- * Catálogo oficial de los 15 niveles físicos originales del juego Klotski 3D
- * replicados con exactitud de las tarjetas reales (WhatsApp Image 2026-11-09 at 18.29.52.jpeg).
+ * Catálogo oficial de los 16 niveles físicos originales del juego Klotski 3D
+ * replicados con exactitud de las tarjetas reales.
  *
  * Ordenamiento doble:
- * 1. Primero por `difficultyTier` (Tier 1 = 1 punto, Tier 2 = 2 puntos, Tier 3 = 3 puntos,
- *    Tier 4 = 4 puntos, Tier 5 = 'bar' barra blanca).
+ * 1. Primero por `difficultyTier` (Tier 0.5 = medio punto blanco, Tier 1 = 1 punto,
+ *    Tier 2 = 2 puntos, Tier 3 = 3 puntos, Tier 4 = 4 puntos, Tier 5 = 'bar' barra blanca).
  * 2. En caso de empate dentro del mismo Tier, de menor a mayor según `optimalMoves` (pasos BFS).
  *
  * Distribución por gavetas:
  * - Izquierda (Retos 1 al 8): Niveles Iniciales / Intermedios
- * - Derecha (Retos 9 al 15): Niveles Avanzados / Maestros
+ * - Derecha (Retos 9 al 16): Niveles Avanzados / Maestros
  */
 
 const DIMS = {
@@ -29,7 +29,8 @@ function buildPieces(layout) {
 }
 
 /**
- * Calcula el peso numérico de dificultad (1 a 5) según el tipo/cantidad del indicador físico.
+ * Calcula el peso numérico de dificultad (0.5 a 5) según el tipo/cantidad del indicador físico.
+ * - 0.5 (medio punto blanco) = Tier 0.5
  * - 1 punto blanco = Tier 1
  * - 2 puntos blancos = Tier 2
  * - 3 puntos blancos = Tier 3
@@ -37,12 +38,40 @@ function buildPieces(layout) {
  * - 'bar' (Barra blanca) = Tier 5
  */
 export function getDifficultyTier(difficulty) {
+  if (difficulty === 0.5) return 0.5;
+  if (difficulty === 'bar') return 5;
+  if (typeof difficulty === 'number') {
+    return Math.min(Math.max(difficulty, 0.5), 5);
+  }
   if (!difficulty) return 1;
   if (difficulty.type === 'bar') return 5;
-  return Math.min(Math.max(Number(difficulty.count) || 1, 1), 4);
+  const count = Number(difficulty.count);
+  if (!Number.isFinite(count) || count <= 0) return 1;
+  return Math.min(Math.max(count, 0.5), 4);
 }
 
 const RAW_LEVELS = [
+  // ================= TIER 0.5 (Medio Punto Blanco) =================
+  {
+    difficulty: 0.5,
+    optimalMoves: 11,
+    pieces: buildPieces([
+      ['Y1', 'Y', 0, 1],
+      ['Y2', 'Y', 0, 2],
+      ['H1', 'H', 1, 0],
+      ['H2', 'H', 1, 2],
+      ['Y3', 'Y', 2, 0],
+      ['R', 'R', 2, 1],
+      ['Y4', 'Y', 2, 3],
+      ['Y5', 'Y', 3, 0],
+      ['Y6', 'Y', 3, 3],
+      ['Y7', 'Y', 4, 0],
+      ['Y8', 'Y', 4, 1],
+      ['Y9', 'Y', 4, 2],
+      ['Y10', 'Y', 4, 3],
+    ]),
+  },
+
   // ================= TIER 1 (1 Punto Blanco) =================
   {
     difficulty: {
@@ -376,7 +405,7 @@ const RAW_LEVELS = [
   },
 ];
 
-// Ordenamiento doble: 1° por difficultyTier (1 a 5), 2° por optimalMoves ascendente
+// Ordenamiento doble: 1° por difficultyTier (0.5 a 5), 2° por optimalMoves ascendente
 export const LEVELS = [...RAW_LEVELS]
   .map((lvl) => ({
     ...lvl,

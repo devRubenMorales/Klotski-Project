@@ -24,7 +24,7 @@ const CELL_SIZE = 72; // Tamaño estándar para 288px x 360px
  * @param {Object|null} [props.levelProgress=null] - Progreso guardado del nivel activo
  * @param {Function} [props.onReset] - Reiniciar el nivel a un intento limpio desde 0
  * @param {number} [props.completedLevelsCount=0] - Cantidad de niveles resueltos sin IA
- * @param {number} [props.totalLevelsCount=15] - Cantidad total de niveles
+ * @param {number} [props.totalLevelsCount=16] - Cantidad total de niveles
  * @param {Function} [props.onOpenAchievements] - Abrir el modal de Sala de Trofeos
  * @param {Function} [props.onNextPendingLevel] - Saltar directamente al siguiente reto pendiente
  * @param {boolean} [props.isLeftDrawerOpen=false] - Estado gaveta izquierda
@@ -46,7 +46,7 @@ export default function Board({
   levelProgress = null,
   onReset,
   completedLevelsCount = 0,
-  totalLevelsCount = 15,
+  totalLevelsCount = 16,
   onOpenAchievements,
   onNextPendingLevel,
   isLeftDrawerOpen = false,
